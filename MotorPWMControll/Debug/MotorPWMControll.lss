@@ -1,0 +1,278 @@
+
+MotorPWMControll.elf:     file format elf32-avr
+
+Sections:
+Idx Name          Size      VMA       LMA       File off  Algn
+  0 .data         00000000  00800100  00800100  000001ea  2**0
+                  CONTENTS, ALLOC, LOAD, DATA
+  1 .text         00000176  00000000  00000000  00000074  2**1
+                  CONTENTS, ALLOC, LOAD, READONLY, CODE
+  2 .bss          00000002  00800100  00800100  000001ea  2**0
+                  ALLOC
+  3 .comment      00000030  00000000  00000000  000001ea  2**0
+                  CONTENTS, READONLY
+  4 .note.gnu.avr.deviceinfo 00000040  00000000  00000000  0000021c  2**2
+                  CONTENTS, READONLY
+  5 .debug_aranges 00000060  00000000  00000000  0000025c  2**0
+                  CONTENTS, READONLY, DEBUGGING
+  6 .debug_info   0000086d  00000000  00000000  000002bc  2**0
+                  CONTENTS, READONLY, DEBUGGING
+  7 .debug_abbrev 000006d2  00000000  00000000  00000b29  2**0
+                  CONTENTS, READONLY, DEBUGGING
+  8 .debug_line   000004d7  00000000  00000000  000011fb  2**0
+                  CONTENTS, READONLY, DEBUGGING
+  9 .debug_frame  000000b8  00000000  00000000  000016d4  2**2
+                  CONTENTS, READONLY, DEBUGGING
+ 10 .debug_str    00000415  00000000  00000000  0000178c  2**0
+                  CONTENTS, READONLY, DEBUGGING
+ 11 .debug_loc    00000338  00000000  00000000  00001ba1  2**0
+                  CONTENTS, READONLY, DEBUGGING
+ 12 .debug_ranges 00000050  00000000  00000000  00001ed9  2**0
+                  CONTENTS, READONLY, DEBUGGING
+
+Disassembly of section .text:
+
+00000000 <__vectors>:
+   0:	0c 94 34 00 	jmp	0x68	; 0x68 <__ctors_end>
+   4:	0c 94 46 00 	jmp	0x8c	; 0x8c <__bad_interrupt>
+   8:	0c 94 46 00 	jmp	0x8c	; 0x8c <__bad_interrupt>
+   c:	0c 94 48 00 	jmp	0x90	; 0x90 <__vector_3>
+  10:	0c 94 46 00 	jmp	0x8c	; 0x8c <__bad_interrupt>
+  14:	0c 94 46 00 	jmp	0x8c	; 0x8c <__bad_interrupt>
+  18:	0c 94 46 00 	jmp	0x8c	; 0x8c <__bad_interrupt>
+  1c:	0c 94 46 00 	jmp	0x8c	; 0x8c <__bad_interrupt>
+  20:	0c 94 46 00 	jmp	0x8c	; 0x8c <__bad_interrupt>
+  24:	0c 94 46 00 	jmp	0x8c	; 0x8c <__bad_interrupt>
+  28:	0c 94 46 00 	jmp	0x8c	; 0x8c <__bad_interrupt>
+  2c:	0c 94 46 00 	jmp	0x8c	; 0x8c <__bad_interrupt>
+  30:	0c 94 46 00 	jmp	0x8c	; 0x8c <__bad_interrupt>
+  34:	0c 94 46 00 	jmp	0x8c	; 0x8c <__bad_interrupt>
+  38:	0c 94 46 00 	jmp	0x8c	; 0x8c <__bad_interrupt>
+  3c:	0c 94 46 00 	jmp	0x8c	; 0x8c <__bad_interrupt>
+  40:	0c 94 46 00 	jmp	0x8c	; 0x8c <__bad_interrupt>
+  44:	0c 94 46 00 	jmp	0x8c	; 0x8c <__bad_interrupt>
+  48:	0c 94 46 00 	jmp	0x8c	; 0x8c <__bad_interrupt>
+  4c:	0c 94 46 00 	jmp	0x8c	; 0x8c <__bad_interrupt>
+  50:	0c 94 46 00 	jmp	0x8c	; 0x8c <__bad_interrupt>
+  54:	0c 94 46 00 	jmp	0x8c	; 0x8c <__bad_interrupt>
+  58:	0c 94 46 00 	jmp	0x8c	; 0x8c <__bad_interrupt>
+  5c:	0c 94 46 00 	jmp	0x8c	; 0x8c <__bad_interrupt>
+  60:	0c 94 46 00 	jmp	0x8c	; 0x8c <__bad_interrupt>
+  64:	0c 94 46 00 	jmp	0x8c	; 0x8c <__bad_interrupt>
+
+00000068 <__ctors_end>:
+  68:	11 24       	eor	r1, r1
+  6a:	1f be       	out	0x3f, r1	; 63
+  6c:	cf ef       	ldi	r28, 0xFF	; 255
+  6e:	d8 e0       	ldi	r29, 0x08	; 8
+  70:	de bf       	out	0x3e, r29	; 62
+  72:	cd bf       	out	0x3d, r28	; 61
+
+00000074 <__do_clear_bss>:
+  74:	21 e0       	ldi	r18, 0x01	; 1
+  76:	a0 e0       	ldi	r26, 0x00	; 0
+  78:	b1 e0       	ldi	r27, 0x01	; 1
+  7a:	01 c0       	rjmp	.+2      	; 0x7e <.do_clear_bss_start>
+
+0000007c <.do_clear_bss_loop>:
+  7c:	1d 92       	st	X+, r1
+
+0000007e <.do_clear_bss_start>:
+  7e:	a2 30       	cpi	r26, 0x02	; 2
+  80:	b2 07       	cpc	r27, r18
+  82:	e1 f7       	brne	.-8      	; 0x7c <.do_clear_bss_loop>
+  84:	0e 94 85 00 	call	0x10a	; 0x10a <main>
+  88:	0c 94 b9 00 	jmp	0x172	; 0x172 <_exit>
+
+0000008c <__bad_interrupt>:
+  8c:	0c 94 00 00 	jmp	0	; 0x0 <__vectors>
+
+00000090 <__vector_3>:
+	}
+}
+
+
+// Iterrupciones en el puerto B
+ISR(PCINT0_vect){
+  90:	1f 92       	push	r1
+  92:	0f 92       	push	r0
+  94:	0f b6       	in	r0, 0x3f	; 63
+  96:	0f 92       	push	r0
+  98:	11 24       	eor	r1, r1
+  9a:	8f 93       	push	r24
+  9c:	9f 93       	push	r25
+	uint8_t status = PINB;
+  9e:	83 b1       	in	r24, 0x03	; 3
+
+	// Verificar estado de cada pin
+	if (!(status & (1 << PB0))){
+  a0:	80 fd       	sbrc	r24, 0
+  a2:	0a c0       	rjmp	.+20     	; 0xb8 <__vector_3+0x28>
+		if(directionFlag == 0){
+  a4:	90 91 01 01 	lds	r25, 0x0101	; 0x800101 <directionFlag>
+  a8:	91 11       	cpse	r25, r1
+  aa:	04 c0       	rjmp	.+8      	; 0xb4 <__vector_3+0x24>
+			directionFlag = 1;
+  ac:	91 e0       	ldi	r25, 0x01	; 1
+  ae:	90 93 01 01 	sts	0x0101, r25	; 0x800101 <directionFlag>
+  b2:	02 c0       	rjmp	.+4      	; 0xb8 <__vector_3+0x28>
+		}else{
+			directionFlag = 0;
+  b4:	10 92 01 01 	sts	0x0101, r1	; 0x800101 <directionFlag>
+		}
+	}
+
+	if (!(status & (1 << PB1))){
+  b8:	81 fd       	sbrc	r24, 1
+  ba:	03 c0       	rjmp	.+6      	; 0xc2 <__vector_3+0x32>
+		flagValue = 63;
+  bc:	9f e3       	ldi	r25, 0x3F	; 63
+  be:	90 93 00 01 	sts	0x0100, r25	; 0x800100 <__DATA_REGION_ORIGIN__>
+	}
+
+	if (!(status & (1 << PB2))){
+  c2:	82 fd       	sbrc	r24, 2
+  c4:	03 c0       	rjmp	.+6      	; 0xcc <__vector_3+0x3c>
+		flagValue = 127;
+  c6:	9f e7       	ldi	r25, 0x7F	; 127
+  c8:	90 93 00 01 	sts	0x0100, r25	; 0x800100 <__DATA_REGION_ORIGIN__>
+	}
+
+	if (!(status & (1 << PB3))){
+  cc:	83 fd       	sbrc	r24, 3
+  ce:	03 c0       	rjmp	.+6      	; 0xd6 <__vector_3+0x46>
+		flagValue = 191;
+  d0:	9f eb       	ldi	r25, 0xBF	; 191
+  d2:	90 93 00 01 	sts	0x0100, r25	; 0x800100 <__DATA_REGION_ORIGIN__>
+	}
+
+	if (!(status & (1 << PB4))){
+  d6:	84 fd       	sbrc	r24, 4
+  d8:	03 c0       	rjmp	.+6      	; 0xe0 <__vector_3+0x50>
+		flagValue = 255;
+  da:	8f ef       	ldi	r24, 0xFF	; 255
+  dc:	80 93 00 01 	sts	0x0100, r24	; 0x800100 <__DATA_REGION_ORIGIN__>
+	}
+}
+  e0:	9f 91       	pop	r25
+  e2:	8f 91       	pop	r24
+  e4:	0f 90       	pop	r0
+  e6:	0f be       	out	0x3f, r0	; 63
+  e8:	0f 90       	pop	r0
+  ea:	1f 90       	pop	r1
+  ec:	18 95       	reti
+
+000000ee <determinarMovimiento>:
+
+void determinarMovimiento(){
+	// Determinar direccion de movimiento
+	if(directionFlag == 0){
+  ee:	80 91 01 01 	lds	r24, 0x0101	; 0x800101 <directionFlag>
+  f2:	81 11       	cpse	r24, r1
+  f4:	05 c0       	rjmp	.+10     	; 0x100 <determinarMovimiento+0x12>
+		OCR0B = 0;
+  f6:	18 bc       	out	0x28, r1	; 40
+		OCR0A = flagValue;
+  f8:	80 91 00 01 	lds	r24, 0x0100	; 0x800100 <__DATA_REGION_ORIGIN__>
+  fc:	87 bd       	out	0x27, r24	; 39
+  fe:	08 95       	ret
+	}else{
+		OCR0A = 0;
+ 100:	17 bc       	out	0x27, r1	; 39
+		OCR0B = flagValue;
+ 102:	80 91 00 01 	lds	r24, 0x0100	; 0x800100 <__DATA_REGION_ORIGIN__>
+ 106:	88 bd       	out	0x28, r24	; 40
+ 108:	08 95       	ret
+
+0000010a <main>:
+uint8_t directionFlag = 0;
+uint8_t flagValue = 0;
+
+int main(void){
+	//DDRD Config.
+	DDRD |= 1<<PIND5; //D5 como salida
+ 10a:	8a b1       	in	r24, 0x0a	; 10
+ 10c:	80 62       	ori	r24, 0x20	; 32
+ 10e:	8a b9       	out	0x0a, r24	; 10
+	DDRD |= 1<<PIND6; //D6 como salida
+ 110:	8a b1       	in	r24, 0x0a	; 10
+ 112:	80 64       	ori	r24, 0x40	; 64
+ 114:	8a b9       	out	0x0a, r24	; 10
+	
+	// PORTB as Controller;
+	DDRB &= ~(1<<PINB0); // B0 como entrada
+ 116:	84 b1       	in	r24, 0x04	; 4
+ 118:	8e 7f       	andi	r24, 0xFE	; 254
+ 11a:	84 b9       	out	0x04, r24	; 4
+	DDRB &= ~(1<<PINB1); // B1 como entrada
+ 11c:	84 b1       	in	r24, 0x04	; 4
+ 11e:	8d 7f       	andi	r24, 0xFD	; 253
+ 120:	84 b9       	out	0x04, r24	; 4
+	DDRB &= ~(1<<PINB2); // B2 como entrada
+ 122:	84 b1       	in	r24, 0x04	; 4
+ 124:	8b 7f       	andi	r24, 0xFB	; 251
+ 126:	84 b9       	out	0x04, r24	; 4
+	DDRB &= ~(1<<PINB3); // B3 como entrada
+ 128:	84 b1       	in	r24, 0x04	; 4
+ 12a:	87 7f       	andi	r24, 0xF7	; 247
+ 12c:	84 b9       	out	0x04, r24	; 4
+	DDRB &= ~(1<<PINB4); // B4 como entrada
+ 12e:	84 b1       	in	r24, 0x04	; 4
+ 130:	8f 7e       	andi	r24, 0xEF	; 239
+ 132:	84 b9       	out	0x04, r24	; 4
+	//B0 es direccion; el resto son velocidad
+	
+	// Habilitar interrupciones
+	PORTB |= (1 << PB0) | (1 << PB1) | (1 << PB2) | (1 << PB3) | (1 << PB4);
+ 134:	85 b1       	in	r24, 0x05	; 5
+ 136:	8f 61       	ori	r24, 0x1F	; 31
+ 138:	85 b9       	out	0x05, r24	; 5
+	PCICR |= (1 << PCIE0);
+ 13a:	e8 e6       	ldi	r30, 0x68	; 104
+ 13c:	f0 e0       	ldi	r31, 0x00	; 0
+ 13e:	80 81       	ld	r24, Z
+ 140:	81 60       	ori	r24, 0x01	; 1
+ 142:	80 83       	st	Z, r24
+	PCMSK0 |= (1 << PCINT0) | (1 << PCINT1) | (1 << PCINT2) | (1 << PCINT3) | (1 << PCINT4);
+ 144:	eb e6       	ldi	r30, 0x6B	; 107
+ 146:	f0 e0       	ldi	r31, 0x00	; 0
+ 148:	80 81       	ld	r24, Z
+ 14a:	8f 61       	ori	r24, 0x1F	; 31
+ 14c:	80 83       	st	Z, r24
+	sei();
+ 14e:	78 94       	sei
+
+	//Timer0 Config. (PWM no inversor)
+	TCCR0A |= (1<<COM0A1)|(0<<COM0A0);
+ 150:	84 b5       	in	r24, 0x24	; 36
+ 152:	80 68       	ori	r24, 0x80	; 128
+ 154:	84 bd       	out	0x24, r24	; 36
+	TCCR0A |= (1<<COM0B1)|(0<<COM0B0);
+ 156:	84 b5       	in	r24, 0x24	; 36
+ 158:	80 62       	ori	r24, 0x20	; 32
+ 15a:	84 bd       	out	0x24, r24	; 36
+	// Fast PWM
+	TCCR0A |= (1<<WGM01)|(1<<WGM00);
+ 15c:	84 b5       	in	r24, 0x24	; 36
+ 15e:	83 60       	ori	r24, 0x03	; 3
+ 160:	84 bd       	out	0x24, r24	; 36
+	//Top = 0xFF
+	TCCR0B |= (0<<WGM02);
+ 162:	85 b5       	in	r24, 0x25	; 37
+ 164:	85 bd       	out	0x25, r24	; 37
+	//ClockSelect=101; Prescaler 1024
+	TCCR0B |= (1<<CS02)|(0<<CS01)|(1<<CS00);
+ 166:	85 b5       	in	r24, 0x25	; 37
+ 168:	85 60       	ori	r24, 0x05	; 5
+ 16a:	85 bd       	out	0x25, r24	; 37
+		
+    while (1){
+		determinarMovimiento();
+ 16c:	0e 94 77 00 	call	0xee	; 0xee <determinarMovimiento>
+ 170:	fd cf       	rjmp	.-6      	; 0x16c <main+0x62>
+
+00000172 <_exit>:
+ 172:	f8 94       	cli
+
+00000174 <__stop_program>:
+ 174:	ff cf       	rjmp	.-2      	; 0x174 <__stop_program>
