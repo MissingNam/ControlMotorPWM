@@ -5,6 +5,7 @@
  * Author : jhare
  */ 
 
+#define F_CPU 16000000L
 #include <avr/io.h>
 #include "PinControl/PinControl.h"
 
