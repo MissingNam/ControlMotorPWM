@@ -3,31 +3,31 @@ MotorPWMControll.elf:     file format elf32-avr
 
 Sections:
 Idx Name          Size      VMA       LMA       File off  Algn
-  0 .data         00000000  00800100  00800100  000001ea  2**0
+  0 .data         00000000  00800100  00800100  0000037e  2**0
                   CONTENTS, ALLOC, LOAD, DATA
-  1 .text         00000176  00000000  00000000  00000074  2**1
+  1 .text         0000030a  00000000  00000000  00000074  2**1
                   CONTENTS, ALLOC, LOAD, READONLY, CODE
-  2 .bss          00000002  00800100  00800100  000001ea  2**0
+  2 .bss          00000005  00800100  00800100  0000037e  2**0
                   ALLOC
-  3 .comment      00000030  00000000  00000000  000001ea  2**0
+  3 .comment      00000030  00000000  00000000  0000037e  2**0
                   CONTENTS, READONLY
-  4 .note.gnu.avr.deviceinfo 00000040  00000000  00000000  0000021c  2**2
+  4 .note.gnu.avr.deviceinfo 00000040  00000000  00000000  000003b0  2**2
                   CONTENTS, READONLY
-  5 .debug_aranges 00000060  00000000  00000000  0000025c  2**0
+  5 .debug_aranges 00000068  00000000  00000000  000003f0  2**0
                   CONTENTS, READONLY, DEBUGGING
-  6 .debug_info   0000086d  00000000  00000000  000002bc  2**0
+  6 .debug_info   00000a29  00000000  00000000  00000458  2**0
                   CONTENTS, READONLY, DEBUGGING
-  7 .debug_abbrev 000006d2  00000000  00000000  00000b29  2**0
+  7 .debug_abbrev 000006f4  00000000  00000000  00000e81  2**0
                   CONTENTS, READONLY, DEBUGGING
-  8 .debug_line   000004d7  00000000  00000000  000011fb  2**0
+  8 .debug_line   00000514  00000000  00000000  00001575  2**0
                   CONTENTS, READONLY, DEBUGGING
-  9 .debug_frame  000000b8  00000000  00000000  000016d4  2**2
+  9 .debug_frame  000000b4  00000000  00000000  00001a8c  2**2
                   CONTENTS, READONLY, DEBUGGING
- 10 .debug_str    00000415  00000000  00000000  0000178c  2**0
+ 10 .debug_str    00000438  00000000  00000000  00001b40  2**0
                   CONTENTS, READONLY, DEBUGGING
- 11 .debug_loc    00000338  00000000  00000000  00001ba1  2**0
+ 11 .debug_loc    000002dc  00000000  00000000  00001f78  2**0
                   CONTENTS, READONLY, DEBUGGING
- 12 .debug_ranges 00000050  00000000  00000000  00001ed9  2**0
+ 12 .debug_ranges 00000058  00000000  00000000  00002254  2**0
                   CONTENTS, READONLY, DEBUGGING
 
 Disassembly of section .text:
@@ -36,7 +36,7 @@ Disassembly of section .text:
    0:	0c 94 34 00 	jmp	0x68	; 0x68 <__ctors_end>
    4:	0c 94 46 00 	jmp	0x8c	; 0x8c <__bad_interrupt>
    8:	0c 94 46 00 	jmp	0x8c	; 0x8c <__bad_interrupt>
-   c:	0c 94 48 00 	jmp	0x90	; 0x90 <__vector_3>
+   c:	0c 94 46 00 	jmp	0x8c	; 0x8c <__bad_interrupt>
   10:	0c 94 46 00 	jmp	0x8c	; 0x8c <__bad_interrupt>
   14:	0c 94 46 00 	jmp	0x8c	; 0x8c <__bad_interrupt>
   18:	0c 94 46 00 	jmp	0x8c	; 0x8c <__bad_interrupt>
@@ -78,201 +78,397 @@ Disassembly of section .text:
   7c:	1d 92       	st	X+, r1
 
 0000007e <.do_clear_bss_start>:
-  7e:	a2 30       	cpi	r26, 0x02	; 2
+  7e:	a5 30       	cpi	r26, 0x05	; 5
   80:	b2 07       	cpc	r27, r18
   82:	e1 f7       	brne	.-8      	; 0x7c <.do_clear_bss_loop>
-  84:	0e 94 85 00 	call	0x10a	; 0x10a <main>
-  88:	0c 94 b9 00 	jmp	0x172	; 0x172 <_exit>
+  84:	0e 94 41 01 	call	0x282	; 0x282 <main>
+  88:	0c 94 83 01 	jmp	0x306	; 0x306 <_exit>
 
 0000008c <__bad_interrupt>:
   8c:	0c 94 00 00 	jmp	0	; 0x0 <__vectors>
 
-00000090 <__vector_3>:
-	}
+00000090 <pinMode>:
+		case 'C':
+			PORTC = status;
+		break;
+		
+		case 'D':
+			PORTD = status;
+  90:	83 34       	cpi	r24, 0x43	; 67
+  92:	11 f1       	breq	.+68     	; 0xd8 <pinMode+0x48>
+  94:	84 34       	cpi	r24, 0x44	; 68
+  96:	e1 f1       	breq	.+120    	; 0x110 <pinMode+0x80>
+  98:	82 34       	cpi	r24, 0x42	; 66
+  9a:	09 f0       	breq	.+2      	; 0x9e <pinMode+0xe>
+  9c:	54 c0       	rjmp	.+168    	; 0x146 <pinMode+0xb6>
+  9e:	68 30       	cpi	r22, 0x08	; 8
+  a0:	08 f0       	brcs	.+2      	; 0xa4 <pinMode+0x14>
+  a2:	51 c0       	rjmp	.+162    	; 0x146 <pinMode+0xb6>
+  a4:	41 30       	cpi	r20, 0x01	; 1
+  a6:	51 05       	cpc	r21, r1
+  a8:	59 f4       	brne	.+22     	; 0xc0 <pinMode+0x30>
+  aa:	24 b1       	in	r18, 0x04	; 4
+  ac:	81 e0       	ldi	r24, 0x01	; 1
+  ae:	90 e0       	ldi	r25, 0x00	; 0
+  b0:	02 c0       	rjmp	.+4      	; 0xb6 <pinMode+0x26>
+  b2:	88 0f       	add	r24, r24
+  b4:	99 1f       	adc	r25, r25
+  b6:	6a 95       	dec	r22
+  b8:	e2 f7       	brpl	.-8      	; 0xb2 <pinMode+0x22>
+  ba:	82 2b       	or	r24, r18
+  bc:	84 b9       	out	0x04, r24	; 4
+  be:	08 95       	ret
+  c0:	24 b1       	in	r18, 0x04	; 4
+  c2:	81 e0       	ldi	r24, 0x01	; 1
+  c4:	90 e0       	ldi	r25, 0x00	; 0
+  c6:	02 c0       	rjmp	.+4      	; 0xcc <pinMode+0x3c>
+  c8:	88 0f       	add	r24, r24
+  ca:	99 1f       	adc	r25, r25
+  cc:	6a 95       	dec	r22
+  ce:	e2 f7       	brpl	.-8      	; 0xc8 <pinMode+0x38>
+  d0:	80 95       	com	r24
+  d2:	82 23       	and	r24, r18
+  d4:	84 b9       	out	0x04, r24	; 4
+  d6:	08 95       	ret
+  d8:	67 30       	cpi	r22, 0x07	; 7
+  da:	a8 f5       	brcc	.+106    	; 0x146 <pinMode+0xb6>
+  dc:	41 30       	cpi	r20, 0x01	; 1
+  de:	51 05       	cpc	r21, r1
+  e0:	59 f4       	brne	.+22     	; 0xf8 <pinMode+0x68>
+  e2:	27 b1       	in	r18, 0x07	; 7
+  e4:	81 e0       	ldi	r24, 0x01	; 1
+  e6:	90 e0       	ldi	r25, 0x00	; 0
+  e8:	02 c0       	rjmp	.+4      	; 0xee <pinMode+0x5e>
+  ea:	88 0f       	add	r24, r24
+  ec:	99 1f       	adc	r25, r25
+  ee:	6a 95       	dec	r22
+  f0:	e2 f7       	brpl	.-8      	; 0xea <pinMode+0x5a>
+  f2:	82 2b       	or	r24, r18
+  f4:	87 b9       	out	0x07, r24	; 7
+  f6:	08 95       	ret
+  f8:	27 b1       	in	r18, 0x07	; 7
+  fa:	81 e0       	ldi	r24, 0x01	; 1
+  fc:	90 e0       	ldi	r25, 0x00	; 0
+  fe:	02 c0       	rjmp	.+4      	; 0x104 <pinMode+0x74>
+ 100:	88 0f       	add	r24, r24
+ 102:	99 1f       	adc	r25, r25
+ 104:	6a 95       	dec	r22
+ 106:	e2 f7       	brpl	.-8      	; 0x100 <pinMode+0x70>
+ 108:	80 95       	com	r24
+ 10a:	82 23       	and	r24, r18
+ 10c:	87 b9       	out	0x07, r24	; 7
+ 10e:	08 95       	ret
+ 110:	68 30       	cpi	r22, 0x08	; 8
+ 112:	c8 f4       	brcc	.+50     	; 0x146 <pinMode+0xb6>
+ 114:	41 30       	cpi	r20, 0x01	; 1
+ 116:	51 05       	cpc	r21, r1
+ 118:	59 f4       	brne	.+22     	; 0x130 <pinMode+0xa0>
+ 11a:	2a b1       	in	r18, 0x0a	; 10
+ 11c:	81 e0       	ldi	r24, 0x01	; 1
+ 11e:	90 e0       	ldi	r25, 0x00	; 0
+ 120:	02 c0       	rjmp	.+4      	; 0x126 <pinMode+0x96>
+ 122:	88 0f       	add	r24, r24
+ 124:	99 1f       	adc	r25, r25
+ 126:	6a 95       	dec	r22
+ 128:	e2 f7       	brpl	.-8      	; 0x122 <pinMode+0x92>
+ 12a:	82 2b       	or	r24, r18
+ 12c:	8a b9       	out	0x0a, r24	; 10
+ 12e:	08 95       	ret
+ 130:	2a b1       	in	r18, 0x0a	; 10
+ 132:	81 e0       	ldi	r24, 0x01	; 1
+ 134:	90 e0       	ldi	r25, 0x00	; 0
+ 136:	02 c0       	rjmp	.+4      	; 0x13c <pinMode+0xac>
+ 138:	88 0f       	add	r24, r24
+ 13a:	99 1f       	adc	r25, r25
+ 13c:	6a 95       	dec	r22
+ 13e:	e2 f7       	brpl	.-8      	; 0x138 <pinMode+0xa8>
+ 140:	80 95       	com	r24
+ 142:	82 23       	and	r24, r18
+ 144:	8a b9       	out	0x0a, r24	; 10
+ 146:	08 95       	ret
+
+00000148 <readPinStatus>:
+ 148:	83 34       	cpi	r24, 0x43	; 67
+ 14a:	89 f0       	breq	.+34     	; 0x16e <readPinStatus+0x26>
+ 14c:	84 34       	cpi	r24, 0x44	; 68
+ 14e:	e1 f0       	breq	.+56     	; 0x188 <readPinStatus+0x40>
+ 150:	82 34       	cpi	r24, 0x42	; 66
+ 152:	39 f5       	brne	.+78     	; 0x1a2 <readPinStatus+0x5a>
+ 154:	68 30       	cpi	r22, 0x08	; 8
+ 156:	38 f5       	brcc	.+78     	; 0x1a6 <readPinStatus+0x5e>
+ 158:	83 b1       	in	r24, 0x03	; 3
+ 15a:	90 e0       	ldi	r25, 0x00	; 0
+ 15c:	02 c0       	rjmp	.+4      	; 0x162 <readPinStatus+0x1a>
+ 15e:	95 95       	asr	r25
+ 160:	87 95       	ror	r24
+ 162:	6a 95       	dec	r22
+ 164:	e2 f7       	brpl	.-8      	; 0x15e <readPinStatus+0x16>
+ 166:	80 fd       	sbrc	r24, 0
+ 168:	20 c0       	rjmp	.+64     	; 0x1aa <readPinStatus+0x62>
+ 16a:	80 e0       	ldi	r24, 0x00	; 0
+ 16c:	08 95       	ret
+ 16e:	67 30       	cpi	r22, 0x07	; 7
+ 170:	f0 f4       	brcc	.+60     	; 0x1ae <readPinStatus+0x66>
+ 172:	86 b1       	in	r24, 0x06	; 6
+ 174:	90 e0       	ldi	r25, 0x00	; 0
+ 176:	02 c0       	rjmp	.+4      	; 0x17c <readPinStatus+0x34>
+ 178:	95 95       	asr	r25
+ 17a:	87 95       	ror	r24
+ 17c:	6a 95       	dec	r22
+ 17e:	e2 f7       	brpl	.-8      	; 0x178 <readPinStatus+0x30>
+ 180:	80 fd       	sbrc	r24, 0
+ 182:	17 c0       	rjmp	.+46     	; 0x1b2 <readPinStatus+0x6a>
+ 184:	80 e0       	ldi	r24, 0x00	; 0
+ 186:	08 95       	ret
+ 188:	68 30       	cpi	r22, 0x08	; 8
+ 18a:	a8 f4       	brcc	.+42     	; 0x1b6 <readPinStatus+0x6e>
+ 18c:	89 b1       	in	r24, 0x09	; 9
+ 18e:	90 e0       	ldi	r25, 0x00	; 0
+ 190:	02 c0       	rjmp	.+4      	; 0x196 <readPinStatus+0x4e>
+ 192:	95 95       	asr	r25
+ 194:	87 95       	ror	r24
+ 196:	6a 95       	dec	r22
+ 198:	e2 f7       	brpl	.-8      	; 0x192 <readPinStatus+0x4a>
+ 19a:	80 fd       	sbrc	r24, 0
+ 19c:	0e c0       	rjmp	.+28     	; 0x1ba <readPinStatus+0x72>
+ 19e:	80 e0       	ldi	r24, 0x00	; 0
+ 1a0:	08 95       	ret
+ 1a2:	80 e0       	ldi	r24, 0x00	; 0
+ 1a4:	08 95       	ret
+ 1a6:	80 e0       	ldi	r24, 0x00	; 0
+ 1a8:	08 95       	ret
+ 1aa:	81 e0       	ldi	r24, 0x01	; 1
+ 1ac:	08 95       	ret
+ 1ae:	80 e0       	ldi	r24, 0x00	; 0
+ 1b0:	08 95       	ret
+ 1b2:	81 e0       	ldi	r24, 0x01	; 1
+ 1b4:	08 95       	ret
+ 1b6:	80 e0       	ldi	r24, 0x00	; 0
+ 1b8:	08 95       	ret
+ 1ba:	81 e0       	ldi	r24, 0x01	; 1
+ 1bc:	08 95       	ret
+
+000001be <leerDireccion>:
+    }
 }
 
 
-// Iterrupciones en el puerto B
-ISR(PCINT0_vect){
-  90:	1f 92       	push	r1
-  92:	0f 92       	push	r0
-  94:	0f b6       	in	r0, 0x3f	; 63
-  96:	0f 92       	push	r0
-  98:	11 24       	eor	r1, r1
-  9a:	8f 93       	push	r24
-  9c:	9f 93       	push	r25
-	uint8_t status = PINB;
-  9e:	83 b1       	in	r24, 0x03	; 3
+void leerDireccion(){
+	directionFlag = readPinStatus('B',0);
+ 1be:	60 e0       	ldi	r22, 0x00	; 0
+ 1c0:	82 e4       	ldi	r24, 0x42	; 66
+ 1c2:	0e 94 a4 00 	call	0x148	; 0x148 <readPinStatus>
+ 1c6:	80 93 04 01 	sts	0x0104, r24	; 0x800104 <directionFlag>
+ 1ca:	08 95       	ret
 
-	// Verificar estado de cada pin
-	if (!(status & (1 << PB0))){
-  a0:	80 fd       	sbrc	r24, 0
-  a2:	0a c0       	rjmp	.+20     	; 0xb8 <__vector_3+0x28>
-		if(directionFlag == 0){
-  a4:	90 91 01 01 	lds	r25, 0x0101	; 0x800101 <directionFlag>
-  a8:	91 11       	cpse	r25, r1
-  aa:	04 c0       	rjmp	.+8      	; 0xb4 <__vector_3+0x24>
-			directionFlag = 1;
-  ac:	91 e0       	ldi	r25, 0x01	; 1
-  ae:	90 93 01 01 	sts	0x0101, r25	; 0x800101 <directionFlag>
-  b2:	02 c0       	rjmp	.+4      	; 0xb8 <__vector_3+0x28>
-		}else{
-			directionFlag = 0;
-  b4:	10 92 01 01 	sts	0x0101, r1	; 0x800101 <directionFlag>
-		}
-	}
-
-	if (!(status & (1 << PB1))){
-  b8:	81 fd       	sbrc	r24, 1
-  ba:	03 c0       	rjmp	.+6      	; 0xc2 <__vector_3+0x32>
-		flagValue = 63;
-  bc:	9f e3       	ldi	r25, 0x3F	; 63
-  be:	90 93 00 01 	sts	0x0100, r25	; 0x800100 <__DATA_REGION_ORIGIN__>
-	}
-
-	if (!(status & (1 << PB2))){
-  c2:	82 fd       	sbrc	r24, 2
-  c4:	03 c0       	rjmp	.+6      	; 0xcc <__vector_3+0x3c>
-		flagValue = 127;
-  c6:	9f e7       	ldi	r25, 0x7F	; 127
-  c8:	90 93 00 01 	sts	0x0100, r25	; 0x800100 <__DATA_REGION_ORIGIN__>
-	}
-
-	if (!(status & (1 << PB3))){
-  cc:	83 fd       	sbrc	r24, 3
-  ce:	03 c0       	rjmp	.+6      	; 0xd6 <__vector_3+0x46>
-		flagValue = 191;
-  d0:	9f eb       	ldi	r25, 0xBF	; 191
-  d2:	90 93 00 01 	sts	0x0100, r25	; 0x800100 <__DATA_REGION_ORIGIN__>
-	}
-
-	if (!(status & (1 << PB4))){
-  d6:	84 fd       	sbrc	r24, 4
-  d8:	03 c0       	rjmp	.+6      	; 0xe0 <__vector_3+0x50>
-		flagValue = 255;
-  da:	8f ef       	ldi	r24, 0xFF	; 255
-  dc:	80 93 00 01 	sts	0x0100, r24	; 0x800100 <__DATA_REGION_ORIGIN__>
-	}
+000001cc <leerPotencia>:
 }
-  e0:	9f 91       	pop	r25
-  e2:	8f 91       	pop	r24
-  e4:	0f 90       	pop	r0
-  e6:	0f be       	out	0x3f, r0	; 63
-  e8:	0f 90       	pop	r0
-  ea:	1f 90       	pop	r1
-  ec:	18 95       	reti
 
-000000ee <determinarMovimiento>:
+void leerPotencia(){
+	flag25 = readPinStatus('B',1);
+ 1cc:	61 e0       	ldi	r22, 0x01	; 1
+ 1ce:	82 e4       	ldi	r24, 0x42	; 66
+ 1d0:	0e 94 a4 00 	call	0x148	; 0x148 <readPinStatus>
+ 1d4:	80 93 03 01 	sts	0x0103, r24	; 0x800103 <flag25>
+	flag50 = readPinStatus('B',2);
+ 1d8:	62 e0       	ldi	r22, 0x02	; 2
+ 1da:	82 e4       	ldi	r24, 0x42	; 66
+ 1dc:	0e 94 a4 00 	call	0x148	; 0x148 <readPinStatus>
+ 1e0:	80 93 02 01 	sts	0x0102, r24	; 0x800102 <flag50>
+	flag75 = readPinStatus('B',3);
+ 1e4:	63 e0       	ldi	r22, 0x03	; 3
+ 1e6:	82 e4       	ldi	r24, 0x42	; 66
+ 1e8:	0e 94 a4 00 	call	0x148	; 0x148 <readPinStatus>
+ 1ec:	80 93 01 01 	sts	0x0101, r24	; 0x800101 <flag75>
+	flag100 = readPinStatus('B',4);
+ 1f0:	64 e0       	ldi	r22, 0x04	; 4
+ 1f2:	82 e4       	ldi	r24, 0x42	; 66
+ 1f4:	0e 94 a4 00 	call	0x148	; 0x148 <readPinStatus>
+ 1f8:	80 93 00 01 	sts	0x0100, r24	; 0x800100 <__DATA_REGION_ORIGIN__>
+ 1fc:	08 95       	ret
+
+000001fe <determinarMovimiento>:
+}
 
 void determinarMovimiento(){
-	// Determinar direccion de movimiento
-	if(directionFlag == 0){
-  ee:	80 91 01 01 	lds	r24, 0x0101	; 0x800101 <directionFlag>
-  f2:	81 11       	cpse	r24, r1
-  f4:	05 c0       	rjmp	.+10     	; 0x100 <determinarMovimiento+0x12>
+	// Intercambiar entre 0's (Presionado) y 1's (No presionado)
+	if(directionFlag == 1){
+ 1fe:	80 91 04 01 	lds	r24, 0x0104	; 0x800104 <directionFlag>
+ 202:	81 30       	cpi	r24, 0x01	; 1
+ 204:	f9 f4       	brne	.+62     	; 0x244 <determinarMovimiento+0x46>
 		OCR0B = 0;
-  f6:	18 bc       	out	0x28, r1	; 40
-		OCR0A = flagValue;
-  f8:	80 91 00 01 	lds	r24, 0x0100	; 0x800100 <__DATA_REGION_ORIGIN__>
-  fc:	87 bd       	out	0x27, r24	; 39
-  fe:	08 95       	ret
+ 206:	18 bc       	out	0x28, r1	; 40
+		
+		if(flag25 == 0){
+ 208:	80 91 03 01 	lds	r24, 0x0103	; 0x800103 <flag25>
+ 20c:	81 11       	cpse	r24, r1
+ 20e:	03 c0       	rjmp	.+6      	; 0x216 <determinarMovimiento+0x18>
+			OCR0A = 63;
+ 210:	8f e3       	ldi	r24, 0x3F	; 63
+ 212:	87 bd       	out	0x27, r24	; 39
+ 214:	08 95       	ret
+		}else if(flag50 == 0){
+ 216:	80 91 02 01 	lds	r24, 0x0102	; 0x800102 <flag50>
+ 21a:	81 11       	cpse	r24, r1
+ 21c:	03 c0       	rjmp	.+6      	; 0x224 <determinarMovimiento+0x26>
+			OCR0A = 127;
+ 21e:	8f e7       	ldi	r24, 0x7F	; 127
+ 220:	87 bd       	out	0x27, r24	; 39
+ 222:	08 95       	ret
+		}else if(flag75 == 0){
+ 224:	80 91 01 01 	lds	r24, 0x0101	; 0x800101 <flag75>
+ 228:	81 11       	cpse	r24, r1
+ 22a:	03 c0       	rjmp	.+6      	; 0x232 <determinarMovimiento+0x34>
+			OCR0A = 191;
+ 22c:	8f eb       	ldi	r24, 0xBF	; 191
+ 22e:	87 bd       	out	0x27, r24	; 39
+ 230:	08 95       	ret
+		}else if(flag100 == 0){
+ 232:	80 91 00 01 	lds	r24, 0x0100	; 0x800100 <__DATA_REGION_ORIGIN__>
+ 236:	81 11       	cpse	r24, r1
+ 238:	03 c0       	rjmp	.+6      	; 0x240 <determinarMovimiento+0x42>
+			OCR0A = 255;
+ 23a:	8f ef       	ldi	r24, 0xFF	; 255
+ 23c:	87 bd       	out	0x27, r24	; 39
+ 23e:	08 95       	ret
+		}else{
+			OCR0A = 0;
+ 240:	17 bc       	out	0x27, r1	; 39
+ 242:	08 95       	ret
+		}
+		
 	}else{
 		OCR0A = 0;
- 100:	17 bc       	out	0x27, r1	; 39
-		OCR0B = flagValue;
- 102:	80 91 00 01 	lds	r24, 0x0100	; 0x800100 <__DATA_REGION_ORIGIN__>
- 106:	88 bd       	out	0x28, r24	; 40
- 108:	08 95       	ret
+ 244:	17 bc       	out	0x27, r1	; 39
+		
+		if(flag25 == 0){
+ 246:	80 91 03 01 	lds	r24, 0x0103	; 0x800103 <flag25>
+ 24a:	81 11       	cpse	r24, r1
+ 24c:	03 c0       	rjmp	.+6      	; 0x254 <determinarMovimiento+0x56>
+			OCR0B = 63;
+ 24e:	8f e3       	ldi	r24, 0x3F	; 63
+ 250:	88 bd       	out	0x28, r24	; 40
+ 252:	08 95       	ret
+		}else if(flag50 == 0){
+ 254:	80 91 02 01 	lds	r24, 0x0102	; 0x800102 <flag50>
+ 258:	81 11       	cpse	r24, r1
+ 25a:	03 c0       	rjmp	.+6      	; 0x262 <determinarMovimiento+0x64>
+			OCR0B = 127;
+ 25c:	8f e7       	ldi	r24, 0x7F	; 127
+ 25e:	88 bd       	out	0x28, r24	; 40
+ 260:	08 95       	ret
+		}else if(flag75 == 0){
+ 262:	80 91 01 01 	lds	r24, 0x0101	; 0x800101 <flag75>
+ 266:	81 11       	cpse	r24, r1
+ 268:	03 c0       	rjmp	.+6      	; 0x270 <determinarMovimiento+0x72>
+			OCR0B = 191;
+ 26a:	8f eb       	ldi	r24, 0xBF	; 191
+ 26c:	88 bd       	out	0x28, r24	; 40
+ 26e:	08 95       	ret
+		}else if(flag100 == 0){
+ 270:	80 91 00 01 	lds	r24, 0x0100	; 0x800100 <__DATA_REGION_ORIGIN__>
+ 274:	81 11       	cpse	r24, r1
+ 276:	03 c0       	rjmp	.+6      	; 0x27e <determinarMovimiento+0x80>
+			OCR0B = 255;
+ 278:	8f ef       	ldi	r24, 0xFF	; 255
+ 27a:	88 bd       	out	0x28, r24	; 40
+ 27c:	08 95       	ret
+		}else{
+			OCR0B = 0;
+ 27e:	18 bc       	out	0x28, r1	; 40
+ 280:	08 95       	ret
 
-0000010a <main>:
-uint8_t directionFlag = 0;
-uint8_t flagValue = 0;
+00000282 <main>:
+uint8_t flag75 = 0;
+uint8_t flag100 = 0;
 
 int main(void){
-	//DDRD Config.
-	DDRD |= 1<<PIND5; //D5 como salida
- 10a:	8a b1       	in	r24, 0x0a	; 10
- 10c:	80 62       	ori	r24, 0x20	; 32
- 10e:	8a b9       	out	0x0a, r24	; 10
-	DDRD |= 1<<PIND6; //D6 como salida
- 110:	8a b1       	in	r24, 0x0a	; 10
- 112:	80 64       	ori	r24, 0x40	; 64
- 114:	8a b9       	out	0x0a, r24	; 10
+	// Pines PWM
+	pinMode('D', 5, OUTPUT);
+ 282:	41 e0       	ldi	r20, 0x01	; 1
+ 284:	50 e0       	ldi	r21, 0x00	; 0
+ 286:	65 e0       	ldi	r22, 0x05	; 5
+ 288:	84 e4       	ldi	r24, 0x44	; 68
+ 28a:	0e 94 48 00 	call	0x90	; 0x90 <pinMode>
+	pinMode('D', 6, OUTPUT);
+ 28e:	41 e0       	ldi	r20, 0x01	; 1
+ 290:	50 e0       	ldi	r21, 0x00	; 0
+ 292:	66 e0       	ldi	r22, 0x06	; 6
+ 294:	84 e4       	ldi	r24, 0x44	; 68
+ 296:	0e 94 48 00 	call	0x90	; 0x90 <pinMode>
 	
-	// PORTB as Controller;
-	DDRB &= ~(1<<PINB0); // B0 como entrada
- 116:	84 b1       	in	r24, 0x04	; 4
- 118:	8e 7f       	andi	r24, 0xFE	; 254
- 11a:	84 b9       	out	0x04, r24	; 4
-	DDRB &= ~(1<<PINB1); // B1 como entrada
- 11c:	84 b1       	in	r24, 0x04	; 4
- 11e:	8d 7f       	andi	r24, 0xFD	; 253
- 120:	84 b9       	out	0x04, r24	; 4
-	DDRB &= ~(1<<PINB2); // B2 como entrada
- 122:	84 b1       	in	r24, 0x04	; 4
- 124:	8b 7f       	andi	r24, 0xFB	; 251
- 126:	84 b9       	out	0x04, r24	; 4
-	DDRB &= ~(1<<PINB3); // B3 como entrada
- 128:	84 b1       	in	r24, 0x04	; 4
- 12a:	87 7f       	andi	r24, 0xF7	; 247
- 12c:	84 b9       	out	0x04, r24	; 4
-	DDRB &= ~(1<<PINB4); // B4 como entrada
- 12e:	84 b1       	in	r24, 0x04	; 4
- 130:	8f 7e       	andi	r24, 0xEF	; 239
- 132:	84 b9       	out	0x04, r24	; 4
-	//B0 es direccion; el resto son velocidad
-	
-	// Habilitar interrupciones
+	// Entradas Pull Up
+	pinMode('B', 0, INPUT);
+ 29a:	40 e0       	ldi	r20, 0x00	; 0
+ 29c:	50 e0       	ldi	r21, 0x00	; 0
+ 29e:	60 e0       	ldi	r22, 0x00	; 0
+ 2a0:	82 e4       	ldi	r24, 0x42	; 66
+ 2a2:	0e 94 48 00 	call	0x90	; 0x90 <pinMode>
+	pinMode('B', 1, INPUT);
+ 2a6:	40 e0       	ldi	r20, 0x00	; 0
+ 2a8:	50 e0       	ldi	r21, 0x00	; 0
+ 2aa:	61 e0       	ldi	r22, 0x01	; 1
+ 2ac:	82 e4       	ldi	r24, 0x42	; 66
+ 2ae:	0e 94 48 00 	call	0x90	; 0x90 <pinMode>
+	pinMode('B', 2, INPUT);
+ 2b2:	40 e0       	ldi	r20, 0x00	; 0
+ 2b4:	50 e0       	ldi	r21, 0x00	; 0
+ 2b6:	62 e0       	ldi	r22, 0x02	; 2
+ 2b8:	82 e4       	ldi	r24, 0x42	; 66
+ 2ba:	0e 94 48 00 	call	0x90	; 0x90 <pinMode>
+	pinMode('B', 3, INPUT);
+ 2be:	40 e0       	ldi	r20, 0x00	; 0
+ 2c0:	50 e0       	ldi	r21, 0x00	; 0
+ 2c2:	63 e0       	ldi	r22, 0x03	; 3
+ 2c4:	82 e4       	ldi	r24, 0x42	; 66
+ 2c6:	0e 94 48 00 	call	0x90	; 0x90 <pinMode>
+	pinMode('B', 4, INPUT);
+ 2ca:	40 e0       	ldi	r20, 0x00	; 0
+ 2cc:	50 e0       	ldi	r21, 0x00	; 0
+ 2ce:	64 e0       	ldi	r22, 0x04	; 4
+ 2d0:	82 e4       	ldi	r24, 0x42	; 66
+ 2d2:	0e 94 48 00 	call	0x90	; 0x90 <pinMode>
 	PORTB |= (1 << PB0) | (1 << PB1) | (1 << PB2) | (1 << PB3) | (1 << PB4);
- 134:	85 b1       	in	r24, 0x05	; 5
- 136:	8f 61       	ori	r24, 0x1F	; 31
- 138:	85 b9       	out	0x05, r24	; 5
-	PCICR |= (1 << PCIE0);
- 13a:	e8 e6       	ldi	r30, 0x68	; 104
- 13c:	f0 e0       	ldi	r31, 0x00	; 0
- 13e:	80 81       	ld	r24, Z
- 140:	81 60       	ori	r24, 0x01	; 1
- 142:	80 83       	st	Z, r24
-	PCMSK0 |= (1 << PCINT0) | (1 << PCINT1) | (1 << PCINT2) | (1 << PCINT3) | (1 << PCINT4);
- 144:	eb e6       	ldi	r30, 0x6B	; 107
- 146:	f0 e0       	ldi	r31, 0x00	; 0
- 148:	80 81       	ld	r24, Z
- 14a:	8f 61       	ori	r24, 0x1F	; 31
- 14c:	80 83       	st	Z, r24
-	sei();
- 14e:	78 94       	sei
+ 2d6:	85 b1       	in	r24, 0x05	; 5
+ 2d8:	8f 61       	ori	r24, 0x1F	; 31
+ 2da:	85 b9       	out	0x05, r24	; 5
+	//B0 es direccion; el resto son velocidad
 
 	//Timer0 Config. (PWM no inversor)
 	TCCR0A |= (1<<COM0A1)|(0<<COM0A0);
- 150:	84 b5       	in	r24, 0x24	; 36
- 152:	80 68       	ori	r24, 0x80	; 128
- 154:	84 bd       	out	0x24, r24	; 36
+ 2dc:	84 b5       	in	r24, 0x24	; 36
+ 2de:	80 68       	ori	r24, 0x80	; 128
+ 2e0:	84 bd       	out	0x24, r24	; 36
 	TCCR0A |= (1<<COM0B1)|(0<<COM0B0);
- 156:	84 b5       	in	r24, 0x24	; 36
- 158:	80 62       	ori	r24, 0x20	; 32
- 15a:	84 bd       	out	0x24, r24	; 36
+ 2e2:	84 b5       	in	r24, 0x24	; 36
+ 2e4:	80 62       	ori	r24, 0x20	; 32
+ 2e6:	84 bd       	out	0x24, r24	; 36
 	// Fast PWM
 	TCCR0A |= (1<<WGM01)|(1<<WGM00);
- 15c:	84 b5       	in	r24, 0x24	; 36
- 15e:	83 60       	ori	r24, 0x03	; 3
- 160:	84 bd       	out	0x24, r24	; 36
+ 2e8:	84 b5       	in	r24, 0x24	; 36
+ 2ea:	83 60       	ori	r24, 0x03	; 3
+ 2ec:	84 bd       	out	0x24, r24	; 36
 	//Top = 0xFF
 	TCCR0B |= (0<<WGM02);
- 162:	85 b5       	in	r24, 0x25	; 37
- 164:	85 bd       	out	0x25, r24	; 37
+ 2ee:	85 b5       	in	r24, 0x25	; 37
+ 2f0:	85 bd       	out	0x25, r24	; 37
 	//ClockSelect=101; Prescaler 1024
 	TCCR0B |= (1<<CS02)|(0<<CS01)|(1<<CS00);
- 166:	85 b5       	in	r24, 0x25	; 37
- 168:	85 60       	ori	r24, 0x05	; 5
- 16a:	85 bd       	out	0x25, r24	; 37
+ 2f2:	85 b5       	in	r24, 0x25	; 37
+ 2f4:	85 60       	ori	r24, 0x05	; 5
+ 2f6:	85 bd       	out	0x25, r24	; 37
 		
-    while (1){
+    while(1){
+		leerDireccion();
+ 2f8:	0e 94 df 00 	call	0x1be	; 0x1be <leerDireccion>
+		leerPotencia();
+ 2fc:	0e 94 e6 00 	call	0x1cc	; 0x1cc <leerPotencia>
 		determinarMovimiento();
- 16c:	0e 94 77 00 	call	0xee	; 0xee <determinarMovimiento>
- 170:	fd cf       	rjmp	.-6      	; 0x16c <main+0x62>
+ 300:	0e 94 ff 00 	call	0x1fe	; 0x1fe <determinarMovimiento>
+ 304:	f9 cf       	rjmp	.-14     	; 0x2f8 <main+0x76>
 
-00000172 <_exit>:
- 172:	f8 94       	cli
+00000306 <_exit>:
+ 306:	f8 94       	cli
 
-00000174 <__stop_program>:
- 174:	ff cf       	rjmp	.-2      	; 0x174 <__stop_program>
+00000308 <__stop_program>:
+ 308:	ff cf       	rjmp	.-2      	; 0x308 <__stop_program>
